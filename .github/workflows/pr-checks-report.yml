@@ -37,7 +37,7 @@ jobs:
     steps:
       # TEST ONLY: the action of the fork, until it is in uyuni-project/uyuni
       - name: Comment on the pull request when all its checks have finished
-        uses: mbussolotto/uyuni/.github/actions/pr-checks-report@ca0c81aa67909aceb781a4958c6bd87244528bdb
+        uses: mbussolotto/uyuni/.github/actions/pr-checks-report@547791cfdf6f2d0b493e1d1256f440b5af084eee
         with:
           repository: ${{ github.repository }}
           head-owner: ${{ github.event.workflow_run.head_repository.owner.login }}
