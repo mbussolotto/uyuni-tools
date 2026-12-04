@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Report the PR checks
+
+# Runs from the default branch with the right to comment: the action only reads the GitHub API, it never runs code of
+# the pull request. A workflow that is new has to be added to this list.
+on:
+  workflow_run:
+    workflows:
+      - Build
+      - Build with oldest go
+      - Changelogs
+      - Checks
+      - Git Checks
+      - golangci-lint
+      - REUSE Compliance Check
+      - Vulnerability check
+    types:
+      - completed
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+# The checks of a commit can finish together: one report at a time
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: ${{ github.event.workflow_run.event == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      # TEST ONLY: the action of the fork, until it is in uyuni-project/uyuni
+      - name: Comment on the pull request when all its checks have finished
+        uses: mbussolotto/uyuni/.github/actions/pr-checks-report@ca0c81aa67909aceb781a4958c6bd87244528bdb
+        with:
+          repository: ${{ github.repository }}
+          head-owner: ${{ github.event.workflow_run.head_repository.owner.login }}
+          head-branch: ${{ github.event.workflow_run.head_branch }}
+          head-sha: ${{ github.event.workflow_run.head_sha }}
+          token: ${{ github.token }}
