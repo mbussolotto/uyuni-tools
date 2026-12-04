@@ -33,3 +33,5 @@ RUN curl -sSfL https://github.com/golangci/golangci-lint/releases/download/v2.7.
 
 RUN set -euo pipefail; zypper -n clean -a; \
     rm -rf {/target,}/var/log/{alternatives.log,lastlog,tallylog,zypper.log,zypp/history,YaST2}
+
+# A demo line: the copyright year of this file is not the current one.
