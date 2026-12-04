@@ -88,8 +88,8 @@ the pull request description instead.
 
 ## Licensing and copyright years
 
-CI runs `reuse lint`: every new file needs an SPDX header with `SPDX-FileCopyrightText` and
-`SPDX-License-Identifier: Apache-2.0`, or a `REUSE.toml` annotation.
+CI runs `reuse lint`: every new file needs a copyright and a license, either as an SPDX header (copy the one of a
+file of the same kind, with Apache-2.0 as the license) or through a `REUSE.toml` annotation.
 
 CI also fails when a changed file does not carry the current year in its copyright line. Before finishing, run
 `./update-copyright-year.sh <the changed files>`: it fixes the year when the file has one line, and tells you
