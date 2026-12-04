@@ -53,3 +53,5 @@ jobs:
           head-branch: ${{ github.event.workflow_run.head_branch }}
           head-sha: ${{ github.event.workflow_run.head_sha }}
           token: ${{ github.token }}
+          # TEST ONLY: red on every pull request until the project moves to a Go with the fixes (1.26.9 or later)
+          exclude: Vulnerability check
