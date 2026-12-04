@@ -35,9 +35,18 @@ jobs:
     if: ${{ github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
-      # TEST ONLY: the action of the fork, until it is in uyuni-project/uyuni
+      # The action is in uyuni-project/uyuni, pinned by its commit. Only its folder is checked out: the repository has
+      # a symbolic link that loops, which the runner cannot extract when it fetches the whole repository for a "uses".
+      # TEST ONLY: the fork, until the action is in uyuni-project/uyuni
+      - name: Get the report action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          repository: mbussolotto/uyuni
+          ref: 547791cfdf6f2d0b493e1d1256f440b5af084eee
+          sparse-checkout: .github/actions/pr-checks-report
+          path: report-action
       - name: Comment on the pull request when all its checks have finished
-        uses: mbussolotto/uyuni/.github/actions/pr-checks-report@547791cfdf6f2d0b493e1d1256f440b5af084eee
+        uses: ./report-action/.github/actions/pr-checks-report
         with:
           repository: ${{ github.repository }}
           head-owner: ${{ github.event.workflow_run.head_repository.owner.login }}
