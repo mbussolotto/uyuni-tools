@@ -35,3 +35,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           PULL_REQUEST: ${{ github.event.pull_request.number }}
+          # TEST ONLY: nobody counts as a member, to check the rule on the fork
+          INTERNAL_ROLES: ""
